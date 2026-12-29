@@ -11,7 +11,7 @@ gde-update - Automate update process on gentoo
 
 gde-vpn - Will find all wireguard vpns and will connect to them using Network Manager
 
-##statsubar
+## statsubar
   - gde-sbclock - date and time
   - gde-sbinternet - internet connection status
   - gde-sbkernel - current running kernel
