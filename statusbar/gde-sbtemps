@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+#button settings
+leftclick="^lm(st -e btop &)"
+
+icon="🔥"
+cpu=$(sensors | awk '/Tctl/ { print $2 }' | sed 's/+//;s/\..*//')
+
+if ! command -v nvidia-smi &> /dev/null; then
+	gpu=$(sensors | awk '/edge/ {print $2}' | sed 's/\..*//g;s/+//g')
+else
+	gpu=$(nvidia-smi | grep -o '[0-9][0-9]C' | sed 's/C//g')
+fi
+
+printf "$leftclick%s %s / %s°C^lm()\n" $icon $cpu $gpu

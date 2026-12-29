@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+#button settings
+leftclick="^lm(st -e nmtui &)"
+
+wifiicon=$(sed "s/down//;s/up/📶/" /sys/class/net/w*/operstate 2>/dev/null)
+vpnicon=$(sed "s/.*/ [VPN]/" /sys/class/net/{tun*,*-wg0}/operstate 2>/dev/null)
+ethicon=$(sed "s/down//;s/up/🌐/" /sys/class/net/e*/operstate 2>/dev/null)
+vpncol="(f9cb8c)"
+
+#Neither connected
+if [ "$wifiicon" = "$ethicon" ] ; then
+	grep -xq '0x1003' /sys/class/net/w*/flags && wifiicon="📡 "
+	[ -z $wifiicon ] && wifiicon="❌ "
+fi
+
+# If ethernet is connected only show ethernet
+[ ! -z "$ethicon" ] && wifiicon=""
+
+[ -z $vpnicon ] && printf "$leftclick%s%s%s^lm()\n" "$wifiicon" "$ethicon" ||
+		   printf "$leftclick%s%s%s^lm()\n" "$wifiicon" "$ethicon" "^fg$vpncol$vpnicon"
+

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+leftclick="^lm(st -e sh -c 'cal -3 | less')"
+getday() {
+	dateicon="📅"
+	date=$(date +"%a, %b %d")
+	printf "$leftclick%s %s^lm()\n" $dateicon "$date"
+}
+
+gettime() {
+	clocksyms=(🕐 🕑 🕒 🕓 🕔 🕕 🕖 🕗 🕘 🕙 🕚 🕛)
+	currtime=$(date +"%l:%M%p")
+	fcurrtime=$(printf "%.0f" "${currtime//\:*/}")
+	printf "$leftclick%s %s^lm()\n" "${clocksyms[$fcurrtime-1]}" "$currtime" | sed 's/  / /'
+}
+
+[ "$1" = "time" ] && gettime
+[ "$1" = "day" ] && getday

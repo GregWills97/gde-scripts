@@ -1,0 +1,16 @@
+#! /bin/bash
+
+# setup dbus, audio, resolution, and screen sharing
+dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots
+pipewire &
+wireplumber &
+/usr/libexec/xdg-desktop-portal-wlr &
+/usr/libexec/xdg-desktop-portal &
+
+# monitor settings
+#wlr-randr --output DP-1 --mode 3440x1440@174.962006Hz --pos 0,1440 --transform normal --output DP-3 --mode 2560x1440@119.998001Hz --pos 440,0 --transform normal
+
+# autostart programs
+dwlb &
+someblocks -b &
+swaybg -i /usr/share/backgrounds/dt-wallpapers/0225.jpg -o DP-1 -m fill

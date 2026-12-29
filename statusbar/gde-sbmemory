@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+#button settings
+leftclick="^lm(st -e btop &)"
+
+icon="💾"
+memory=$(free -h | awk '/Mem/ {print $3}')
+
+printf "$leftclick%s %s^lm()\n" $icon $memory

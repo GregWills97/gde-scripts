@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+#button settings
+leftclick="^lm(pavucontrol &)"
+rightclick="^rm(pactl set-sink-mute @DEFAULT_SINK@ toggle)"
+scrollup="^us(pactl set-sink-volume @DEFAULT_SINK@ +5%%)"
+scrolldown="^ds(pactl set-sink-volume @DEFAULT_SINK@ -5%%)"
+
+mute=$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{ print $2 }')
+vol=$(pactl get-sink-volume @DEFAULT_SINK@ | awk 'NR==1{ print $5 }')
+
+fvol=$(printf "%.0f" "${vol%\%}")
+
+case 1 in
+	$((fvol >= 40)) ) icon="🔊" ;;
+	$((fvol >= 1)) ) icon="🔉" ;;
+	*) icon="🔈" ;;
+esac
+
+[ "$mute" == "yes" ] && icon="🔇"
+printf "^sig(1)$leftclick$rightclick$scrollup$scrolldown%s %s^lm()^rm()^us()^ds()^sig()\n" $icon $vol
